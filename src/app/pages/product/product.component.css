@@ -1,0 +1,95 @@
+/*======================================
+   Start Shop List CSS
+========================================*/
+.shop-list .list-content{
+	margin-top:50px;
+}
+.shop-list .list-content .product-price span {
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 3px;
+	display: block;
+}
+.shop-list .list-content .title {
+	line-height: 20px;
+}
+.shop-list .list-content .title a:hover{
+	color:#F7941D;
+}
+.shop-list .list-content .title a {
+	font-size: 18px;
+	font-weight: 600;
+}
+.shop-list .list-content .rating {
+	margin: 5px 0 8px 0;
+}
+.shop-list .list-content .rating li{
+	display:inline-block;
+}
+.shop-list .list-content .rating li i{
+	color: #F7941D;
+}
+.shop-list .list-content .rating li.total {
+	color: #333;
+	font-size: 12px;
+	margin-left: 3px;
+}
+.shop-list .list-content .btn {
+	margin-top: 22px;
+	height: 42px;
+	line-height: 15px;
+	color: #333;
+	background: transparent;
+	border: 1px solid #cecece;
+	font-size: 13px;
+	border-radius: 30px;
+	height: auto;
+	line-height: a;
+	padding: 13px 32px;
+}
+.shop-list .list-content .btn:hover{
+	background:#F7941D;
+	color:#fff;
+	border-color:transparent;
+}
+/* Pagination CSS */
+.pagination {
+	text-align: left;
+	margin: 50px 0 0 0;
+	display:block;
+}
+.pagination.center {
+	text-align: center;
+}
+.pagination .pagination-list li {
+	margin-right: 5px;
+	display: inline-block;
+}
+.pagination .pagination-list li:last-child{
+	margin-right:0px;
+}
+.pagination .pagination-list li a {
+	background: #F6F7FB;
+	color: #666;
+	padding: 6px 18px;
+	font-weight: 400;
+	border: 1px solid #e1e1e1;
+	font-size: 16px;
+	border-radius: 0px;
+}
+.pagination .pagination-list li.active a,
+.pagination .pagination-list li:hover a{
+	background: #F7941D;
+	color: #fff;
+	border-color: transparent;
+}
+.pagination .pagination-list li a i{
+	font-size:13px;
+}
+.blog-grids.pagination{
+	margin-top:50px;
+	text-align:center;
+}
+/*======================================
+   End Shop List CSS
+========================================*/

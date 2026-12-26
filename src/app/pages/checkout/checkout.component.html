@@ -1,0 +1,323 @@
+<div class="biolife-body">
+
+    <!--Navigation section-->
+    <div class="container">
+        <nav class="biolife-nav">
+            <ul>
+                <li class="nav-item"><a routerLink="/home" class="permal-link">Home</a></li>
+                <li class="nav-item"><a routerLink="/product" class="permal-link">Product</a></li>
+                <li class="nav-item"><a routerLink="/shoppingcart" class="permal-link">Shopping Cart</a></li>
+                <li class="nav-item"><span class="current-page">Checkout</span></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-contain checkout">
+
+        <!-- Main content -->
+        <div id="main-content" class="main-content">
+            <div class="container sm-margin-top-37px">
+                <div class="row">
+
+                    <!-- Checkout Form Section -->
+                    <div class="col-lg-7 col-md-12 checkout-form-container">
+                        <div *ngIf="paymentStatusMessage" class="alert"
+                            [class.alert-success]="paymentStatusType === 'success'"
+                            [class.alert-danger]="paymentStatusType === 'error'"
+                            [class.alert-info]="paymentStatusType === 'info'"
+                            style="margin-bottom: 15px;">
+                            {{ paymentStatusMessage }}
+                        </div>
+
+                        <form [formGroup]="checkoutForm" class="checkout-form">
+
+                            <!-- Contact Section -->
+                            <div class="checkout-section" formGroupName="contact">
+                                <div class="section-header">
+                                    <h3 class="section-title">Contact</h3>
+                                    <a routerLink="/login" class="signin-link">Sign in</a>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-input" formControlName="email" placeholder="Email" 
+                                        [class.error]="isFieldInvalid('contact.email')">
+                                    <div class="error-msg" *ngIf="isFieldInvalid('contact.email')">
+                                        Please enter a valid email address
+                                    </div>
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <input type="checkbox" id="subscribe" formControlName="subscribe">
+                                    <label for="subscribe">Email me with news and offers</label>
+                                </div>
+                            </div>
+
+                            <!-- Delivery Section -->
+                            <div class="checkout-section" formGroupName="delivery">
+                                <div class="section-header">
+                                    <h3 class="section-title">Delivery</h3>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Country/Region</label>
+                                    <select class="form-input angular-select" formControlName="country">
+                                        <option value="India">India</option>
+                                        <option value="USA">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Australia">Australia</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group half-width">
+                                        <input type="text" class="form-input" formControlName="firstName" placeholder="First name" 
+                                            [class.error]="isFieldInvalid('delivery.firstName')">
+                                    </div>
+                                    <div class="form-group half-width">
+                                        <input type="text" class="form-input" formControlName="lastName" placeholder="Last name" 
+                                            [class.error]="isFieldInvalid('delivery.lastName')">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="text" class="form-input" formControlName="kidName" placeholder="Kid name (optional)">
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="text" class="form-input" formControlName="company" placeholder="Company (optional)">
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="text" class="form-input" formControlName="address" placeholder="Address" 
+                                        [class.error]="isFieldInvalid('delivery.address')">
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="text" class="form-input" formControlName="apartment" placeholder="Apartment, suite, etc. (optional)">
+                                </div>
+
+                                <div class="form-row triple-row">
+                                    <div class="form-group third-width">
+                                        <input type="text" class="form-input" formControlName="city" placeholder="City" 
+                                            [class.error]="isFieldInvalid('delivery.city')">
+                                    </div>
+                                    <div class="form-group third-width">
+                                        <select class="form-input angular-select" formControlName="state">
+                                            <option value="">State</option>
+                                            <option value="TamilNadu">Tamil Nadu</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Kerala">Kerala</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group third-width">
+                                        <input type="text" class="form-input" formControlName="pinCode" placeholder="PIN code" 
+                                            [class.error]="isFieldInvalid('delivery.pinCode')">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="tel" class="form-input" formControlName="phone" placeholder="Phone" 
+                                        [class.error]="isFieldInvalid('delivery.phone')">
+                                </div>
+
+                                <div class="form-group checkbox-group">
+                                    <input type="checkbox" id="saveInfo" formControlName="saveInfo">
+                                    <label for="saveInfo">Save this information for next time</label>
+                                </div>
+                            </div>
+
+                            <!-- Shipping Method Section -->
+                            <div class="checkout-section shipping-method-section">
+                                <div class="section-header">
+                                    <h3 class="section-title">Shipping method</h3>
+                                </div>
+                                <div class="shipping-message" *ngIf="!isDeliveryValid()">
+                                    Enter your shipping address to view available shipping methods.
+                                </div>
+                                <div class="shipping-options" *ngIf="isDeliveryValid()" formGroupName="shipping">
+                                    <div class="shipping-option" *ngFor="let option of shippingOptions">
+                                        <label class="radio-label">
+                                            <input type="radio" [value]="option.id" formControlName="method">
+                                            <span class="radio-custom"></span>
+                                            <span class="shipping-info">
+                                                <span class="shipping-name">{{ option.name }}</span>
+                                                <span class="shipping-price">₹{{ option.price | number:'1.2-2' }}</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Section -->
+                            <div class="checkout-section" formGroupName="payment">
+                                <div class="section-header">
+                                    <h3 class="section-title">Payment</h3>
+                                </div>
+                                <div class="payment-security-msg">
+                                    All transactions are secure and encrypted.
+                                </div>
+
+                                <div class="payment-methods">
+                                    <div class="payment-method-option" *ngFor="let method of paymentMethods">
+                                        <label class="radio-label-block">
+                                            <input type="radio" [value]="method.id" formControlName="method">
+                                            <span class="payment-method-header">
+                                                <span class="payment-name">{{ method.name }}</span>
+                                                <span class="payment-icons" *ngIf="method.icons">
+                                                    <i *ngFor="let icon of method.icons" [class]="icon"></i>
+                                                </span>
+                                            </span>
+                                            <div class="payment-method-body" *ngIf="checkoutForm.get('payment.method')?.value === method.id">
+                                                <p class="payment-description">{{ method.description }}</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Billing Address -->
+                                <div class="billing-address-section" formGroupName="billing">
+                                    <h4 class="subsection-title">Billing address</h4>
+                                    <div class="radio-group">
+                                        <label class="radio-label">
+                                            <input type="radio" value="same" formControlName="type">
+                                            <span class="radio-custom"></span>
+                                            <span>Same as shipping address</span>
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" value="different" formControlName="type">
+                                            <span class="radio-custom"></span>
+                                            <span>Use a different billing address</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- Different Billing Address Fields -->
+                                    <div class="billing-address-fields" *ngIf="checkoutForm.get('payment.billing.type')?.value === 'different'">
+                                        <div class="form-group">
+                                            <select class="form-input angular-select" formControlName="country">
+                                                <option value="India">India</option>
+                                                <option value="USA">United States</option>
+                                                <option value="UK">United Kingdom</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group half-width">
+                                                <input type="text" class="form-input" formControlName="firstName" placeholder="First name">
+                                            </div>
+                                            <div class="form-group half-width">
+                                                <input type="text" class="form-input" formControlName="lastName" placeholder="Last name">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-input" formControlName="address" placeholder="Address">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-input" formControlName="apartment" placeholder="Apartment, suite, etc. (optional)">
+                                        </div>
+                                        <div class="form-row triple-row">
+                                            <div class="form-group third-width">
+                                                <input type="text" class="form-input" formControlName="city" placeholder="City">
+                                            </div>
+                                            <div class="form-group third-width">
+                                                <select class="form-input angular-select" formControlName="state">
+                                                    <option value="">State</option>
+                                                    <option value="TamilNadu">Tamil Nadu</option>
+                                                    <option value="Karnataka">Karnataka</option>
+                                                    <option value="Maharashtra">Maharashtra</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group third-width">
+                                                <input type="text" class="form-input" formControlName="pinCode" placeholder="PIN code">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="tel" class="form-input" formControlName="phone" placeholder="Phone">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Place Order Button -->
+                            <div class="form-actions">
+                                <button type="button" class="btn-place-order" (click)="submitOrder()" [disabled]="isProcessingPayment">
+                                    {{ isProcessingPayment ? 'Redirecting to PhonePe...' : 'Pay now' }}
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!--Order Summary-->
+                    <div class="col-lg-5 col-md-12 sm-padding-top-48px sm-margin-bottom-0 xs-margin-bottom-15px">
+                        <div class="order-summary sm-margin-bottom-80px">
+                            <div class="title-block">
+                                <h3 class="title">Order Summary</h3>
+                                <a routerLink="/shoppingcart" class="link-forward">Edit cart</a>
+                            </div>
+                            <div class="cart-list-box short-type">
+                                <span class="number">{{cartItems.length}} item{{cartItems.length !== 1 ? 's' : ''}}</span>
+                                <ul class="cart-list" *ngIf="cartItems.length > 0">
+                                    <li class="cart-elem" *ngFor="let item of cartItems">
+                                        <div class="cart-item">
+                                            <div class="product-thumb">
+                                                <a class="prd-thumb" href="javascript:void(0)">
+                                                    <figure><img [src]="item.product.thumbnail" width="113"
+                                                            height="113" [alt]="item.product.title"></figure>
+                                                </a>
+                                            </div>
+                                            <div class="info">
+                                                <span class="txt-quantity">{{item.quantity}}X</span>
+                                                <a href="javascript:void(0)" class="pr-name">{{item.product.title}}</a>
+                                            </div>
+                                            <div class="price price-contain">
+                                                <ins><span class="price-amount"><span
+                                                            class="currencySymbol">₹</span>{{getItemTotal(item) | number:'1.2-2'}}</span></ins>
+                                                <del *ngIf="item.product.discountPercentage > 0"><span class="price-amount"><span
+                                                            class="currencySymbol">₹</span>{{(item.product.price / (1 - item.product.discountPercentage / 100)) * item.quantity | number:'1.2-2'}}</span></del>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div *ngIf="cartItems.length === 0" style="text-align: center; padding: 20px;">
+                                    <p style="color: #999;">No items in cart</p>
+                                    <a routerLink="/shoppingcart" class="btn" style="margin-top: 10px;">Go to Cart</a>
+                                </div>
+                                <ul class="subtotal">
+                                    <li>
+                                        <div class="subtotal-line">
+                                            <b class="stt-name">Subtotal</b>
+                                            <span class="stt-price">₹{{subtotal | number:'1.2-2'}}</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="subtotal-line">
+                                            <b class="stt-name">Shipping</b>
+                                            <span class="stt-price">₹{{shipping | number:'1.2-2'}}</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="subtotal-line">
+                                            <b class="stt-name">Tax ({{taxRate}}%)</b>
+                                            <span class="stt-price">₹{{tax | number:'1.2-2'}}</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="subtotal-line">
+                                            <b class="stt-name" style="font-size: 18px; color: #333;">Total:</b>
+                                            <span class="stt-price" style="font-size: 18px; color: #7faf51; font-weight: bold;">₹{{total | number:'1.2-2'}}</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Top Button -->
+        <a class="btn-scroll-top"><i class="biolife-icon icon-left-arrow"></i></a>
+    </div>
+
+</div>

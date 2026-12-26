@@ -1,0 +1,338 @@
+<div class="biolife-body">
+
+  <!--Navigation section-->
+  <div class="container">
+    <nav class="biolife-nav">
+      <ul>
+        <li class="nav-item"><a href="home" class="permal-link">Home</a></li>
+        <li class="nav-item"><span class="current-page">My Account</span></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="page-contain user-page">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <div class="user-header">
+        <h2 class="page-title">{{ isLoggedIn ? 'My Account' : 'Create Account' }}</h2>
+        <p class="page-subtitle">{{ isLoggedIn ? 'Manage your profile, wishlist and orders' : 'Join us to enjoy exclusive benefits' }}</p>
+      </div>
+
+      <!-- Tabs Navigation (Only show if logged in) -->
+      <div class="user-tabs" *ngIf="isLoggedIn">
+        <button 
+          class="tab-button" 
+          [class.active]="activeTab === 'profile'"
+          (click)="setActiveTab('profile')">
+          <i class="fa fa-user"></i> Profile
+        </button>
+        <button 
+          class="tab-button" 
+          [class.active]="activeTab === 'wishlist'"
+          (click)="setActiveTab('wishlist')">
+          <i class="fa fa-heart"></i> Wishlist ({{ wishlistItems.length }})
+        </button>
+        <button 
+          class="tab-button" 
+          [class.active]="activeTab === 'orders'"
+          (click)="setActiveTab('orders')">
+          <i class="fa fa-shopping-bag"></i> Orders ({{ orders.length }})
+        </button>
+      </div>
+
+      <!-- Profile Tab -->
+      <div class="tab-content" *ngIf="activeTab === 'profile'">
+        <div class="user-profile-section">
+          
+          <div class="profile-header">
+            <h3>{{ isLoggedIn ? 'Profile Information' : 'Create Your Account' }}</h3>
+            <div class="profile-actions" *ngIf="isLoggedIn">
+              <button 
+                *ngIf="!isEditMode" 
+                class="btn btn-edit" 
+                (click)="toggleEditMode()">
+                <i class="fa fa-edit"></i> Edit Profile
+              </button>
+              <button 
+                *ngIf="isEditMode" 
+                class="btn btn-cancel" 
+                (click)="toggleEditMode()">
+                <i class="fa fa-times"></i> Cancel
+              </button>
+              <button 
+                class="btn btn-logout" 
+                (click)="logout()">
+                <i class="fa fa-sign-out"></i> Logout
+              </button>
+            </div>
+          </div>
+
+          <form [formGroup]="userForm" (ngSubmit)="saveProfile()" class="user-form">
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  formControlName="name" 
+                  class="form-input"
+                  [class.error]="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+                <div class="error-message" *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+                  <span *ngIf="userForm.get('name')?.errors?.['required']">Name is required</span>
+                  <span *ngIf="userForm.get('name')?.errors?.['minlength']">Name must be at least 2 characters</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  formControlName="email" 
+                  class="form-input"
+                  [class.error]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                <div class="error-message" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                  <span *ngIf="userForm.get('email')?.errors?.['required']">Email is required</span>
+                  <span *ngIf="userForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row" *ngIf="!isLoggedIn">
+              <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <input 
+                  type="password" 
+                  id="password" 
+                  formControlName="password" 
+                  class="form-input"
+                  placeholder="At least 6 characters"
+                  [class.error]="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                <div class="error-message" *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                  <span *ngIf="userForm.get('password')?.errors?.['required']">Password is required</span>
+                  <span *ngIf="userForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <input 
+                  type="password" 
+                  id="confirmPassword" 
+                  formControlName="confirmPassword" 
+                  class="form-input"
+                  placeholder="Re-enter password">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  formControlName="phone" 
+                  class="form-input"
+                  placeholder="10 digit mobile number"
+                  [class.error]="userForm.get('phone')?.invalid && userForm.get('phone')?.touched">
+                <div class="error-message" *ngIf="userForm.get('phone')?.invalid && userForm.get('phone')?.touched">
+                  <span *ngIf="userForm.get('phone')?.errors?.['required']">Phone number is required</span>
+                  <span *ngIf="userForm.get('phone')?.errors?.['pattern']">Please enter a valid 10-digit phone number</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label for="address">Address <span class="required">*</span></label>
+                <textarea 
+                  id="address" 
+                  formControlName="address" 
+                  class="form-input"
+                  rows="3"
+                  placeholder="Enter your complete address"
+                  [class.error]="userForm.get('address')?.invalid && userForm.get('address')?.touched"></textarea>
+                <div class="error-message" *ngIf="userForm.get('address')?.invalid && userForm.get('address')?.touched">
+                  <span *ngIf="userForm.get('address')?.errors?.['required']">Address is required</span>
+                  <span *ngIf="userForm.get('address')?.errors?.['minlength']">Address must be at least 10 characters</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="city" 
+                  formControlName="city" 
+                  class="form-input"
+                  placeholder="Enter city"
+                  [class.error]="userForm.get('city')?.invalid && userForm.get('city')?.touched">
+                <div class="error-message" *ngIf="userForm.get('city')?.invalid && userForm.get('city')?.touched">
+                  <span *ngIf="userForm.get('city')?.errors?.['required']">City is required</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="state">State <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="state" 
+                  formControlName="state" 
+                  class="form-input"
+                  placeholder="Enter state"
+                  [class.error]="userForm.get('state')?.invalid && userForm.get('state')?.touched">
+                <div class="error-message" *ngIf="userForm.get('state')?.invalid && userForm.get('state')?.touched">
+                  <span *ngIf="userForm.get('state')?.errors?.['required']">State is required</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="zip_code">ZIP Code <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="zip_code" 
+                  formControlName="zip_code" 
+                  class="form-input"
+                  placeholder="5-6 digit ZIP code"
+                  [class.error]="userForm.get('zip_code')?.invalid && userForm.get('zip_code')?.touched">
+                <div class="error-message" *ngIf="userForm.get('zip_code')?.invalid && userForm.get('zip_code')?.touched">
+                  <span *ngIf="userForm.get('zip_code')?.errors?.['required']">ZIP code is required</span>
+                  <span *ngIf="userForm.get('zip_code')?.errors?.['pattern']">Please enter a valid 5-6 digit ZIP code</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="country">Country <span class="required">*</span></label>
+                <input 
+                  type="text" 
+                  id="country" 
+                  formControlName="country" 
+                  class="form-input"
+                  placeholder="Enter country"
+                  [class.error]="userForm.get('country')?.invalid && userForm.get('country')?.touched">
+                <div class="error-message" *ngIf="userForm.get('country')?.invalid && userForm.get('country')?.touched">
+                  <span *ngIf="userForm.get('country')?.errors?.['required']">Country is required</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button 
+                type="submit" 
+                class="btn btn-save"
+                [disabled]="!isEditMode && isLoggedIn">
+                <i class="fa fa-save"></i> {{ isLoggedIn ? 'Save Changes' : 'Create Account' }}
+              </button>
+              <button 
+                *ngIf="!isLoggedIn" 
+                type="button" 
+                class="btn btn-secondary"
+                routerLink="/login">
+                <i class="fa fa-arrow-left"></i> Back to Login
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+      <!-- Wishlist Tab -->
+      <div class="tab-content" *ngIf="activeTab === 'wishlist'">
+        <div class="wishlist-section">
+          <h3>My Wishlist</h3>
+          
+          <div *ngIf="wishlistItems.length === 0" class="empty-state">
+            <i class="fa fa-heart-o"></i>
+            <p>Your wishlist is empty</p>
+            <a routerLink="/product" class="btn btn-primary">Browse Products</a>
+          </div>
+
+          <div *ngIf="wishlistItems.length > 0" class="wishlist-grid">
+            <div class="wishlist-item" *ngFor="let item of wishlistItems">
+              <div class="product-image">
+                <img [src]="item.thumbnail || 'assets/images/default-product.jpg'" [alt]="item.title">
+              </div>
+              <div class="product-info">
+                <h4 class="product-name">{{ item.title }}</h4>
+                <p class="product-category">{{ item.category }}</p>
+                <p class="product-price">₹{{ item.price | number:'1.2-2' }}</p>
+                <div class="product-actions">
+                  <button class="btn btn-add-cart" (click)="addToCart(item)">
+                    <i class="fa fa-shopping-cart"></i> Add to Cart
+                  </button>
+                  <button class="btn btn-remove" (click)="removeFromWishlist(item.id)">
+                    <i class="fa fa-trash"></i> Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div class="tab-content" *ngIf="activeTab === 'orders'">
+        <div class="orders-section">
+          <h3>My Orders</h3>
+          
+          <div *ngIf="orders.length === 0" class="empty-state">
+            <i class="fa fa-shopping-bag"></i>
+            <p>You haven't placed any orders yet</p>
+            <a routerLink="/product" class="btn btn-primary">Start Shopping</a>
+          </div>
+
+          <div *ngIf="orders.length > 0" class="orders-list">
+            <div class="order-card" *ngFor="let order of orders">
+              <div class="order-header">
+                <div class="order-info">
+                  <h4>Order #{{ order.order_number }}</h4>
+                  <p class="order-date">Placed on {{ order.order_date | date:'medium' }}</p>
+                </div>
+                <div class="order-status">
+                  <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+                    {{ order.status | titlecase }}
+                  </span>
+                </div>
+              </div>
+              
+              <div class="order-body">
+                <div class="order-items" *ngIf="order.items && order.items.length > 0">
+                  <div class="order-item" *ngFor="let item of order.items">
+                    <span class="item-name">{{ item.product_name }}</span>
+                    <span class="item-quantity">Qty: {{ item.quantity }}</span>
+                    <span class="item-price">₹{{ item.price | number:'1.2-2' }}</span>
+                  </div>
+                </div>
+                
+                <div class="order-summary">
+                  <div class="summary-row">
+                    <span>Payment Method:</span>
+                    <span>{{ order.payment_method }}</span>
+                  </div>
+                  <div class="summary-row total">
+                    <span><strong>Total Amount:</strong></span>
+                    <span><strong>₹{{ order.total_amount | number:'1.2-2' }}</strong></span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="order-footer">
+                <button class="btn btn-view-details" (click)="viewOrderDetails(order)">
+                  <i class="fa fa-eye"></i> View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

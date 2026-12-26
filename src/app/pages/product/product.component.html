@@ -1,0 +1,256 @@
+
+    <!--Navigation section-->
+    <div class="container">
+        <nav class="biolife-nav">
+            <ul>
+                <li class="nav-item"><a href="home" class="permal-link">Home</a></li>
+                <li class="nav-item"><span class="current-page">All Products</span></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="page-contain category-page left-sidebar">
+        <div class="container">
+            <div class="row">
+
+                  <!-- Sidebar -->
+                <aside id="sidebar" class="sidebar col-lg-3 col-md-4 col-sm-12 col-xs-12">
+                    <div class="biolife-mobile-panels">
+                        <span class="biolife-current-panel-title">Sidebar</span>
+                        <a class="biolife-close-btn" href="#" data-object="open-mobile-filter">&times;</a>
+                    </div>
+                    <div class="sidebar-contain">
+
+                       
+
+                        <div class="widget biolife-filter">
+                            <h4 class="wgt-title">Age</h4>
+                            <div class="wgt-content">
+                                <ul class="check-list multiple">
+                                    <li class="check-list-item" [class.active]="isFilterActive('age', '0-1')"><a href="#" class="check-link" (click)="filterByAge('0-1', $event)">0 - 1 year</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('age', '1-2')"><a href="#" class="check-link" (click)="filterByAge('1-2', $event)">1 - 2 years</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('age', '2-3')"><a href="#" class="check-link" (click)="filterByAge('2-3', $event)">2 - 3 years</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('age', '3-4')"><a href="#" class="check-link" (click)="filterByAge('3-4', $event)">3 - 4 years</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('age', '4-5')"><a href="#" class="check-link" (click)="filterByAge('4-5', $event)">4 - 5 years</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('age', '5+')"><a href="#" class="check-link" (click)="filterByAge('5+', $event)">5+ years</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="widget biolife-filter">
+                            <h4 class="wgt-title">Category</h4>
+                            <div class="wgt-content">
+                                <ul class="check-list bold multiple">
+                                    <li class="check-list-item" *ngFor="let category of productCategories" [class.active]="isFilterActive('category', category.categoryName)">
+                                        <a href="#" class="check-link" (click)="filterByCategory(category.categoryName, $event)">{{category.categoryName}}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                         <div class="widget price-filter biolife-filter">
+                            <h4 class="wgt-title">Price</h4>
+                            <div class="wgt-content">
+                                <div class="frm-contain">
+                                    <form action="#" name="price-filter" id="price-filter" method="get" (submit)="filterByPriceForm($event)">
+                                        <p class="f-item">
+                                            <label for="pr-from">₹</label>
+                                            <input class="input-number" type="number" id="pr-from" [(ngModel)]="priceFrom" name="price-from">
+                                        </p>
+                                        <p class="f-item">
+                                            <label for="pr-to">to ₹</label>
+                                            <input class="input-number" type="number" id="pr-to" [(ngModel)]="priceTo" name="price-to">
+                                        </p>
+                                        <p class="f-item"><button class="btn-submit" type="submit">go</button></p>
+                                    </form>
+                                </div>
+                                <ul class="check-list bold single">
+                                    <li class="check-list-item"><a href="#" class="check-link" (click)="filterByPriceRange(0, 500, $event)">₹0 - ₹500</a></li>
+                                    <li class="check-list-item"><a href="#" class="check-link" (click)="filterByPriceRange(500, 1000, $event)">₹500 - ₹1000</a></li>
+                                    <li class="check-list-item"><a href="#" class="check-link" (click)="filterByPriceRange(1000, 2000, $event)">₹1000 - ₹2000</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="widget biolife-filter">
+                            <h4 class="wgt-title">Curated Collections</h4>
+                            <div class="wgt-content">
+                                <ul class="check-list bold">
+                                    <li class="check-list-item" [class.active]="isFilterActive('collection', 'topRated')"><a href="#" class="check-link" (click)="filterByCuratedCollection('topRated', $event)">Top Rated Products</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('collection', 'bestSellers')"><a href="#" class="check-link" (click)="filterByCuratedCollection('bestSellers', $event)">Best Sellers</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('collection', 'newArrivals')"><a href="#" class="check-link" (click)="filterByCuratedCollection('newArrivals', $event)">New Arrivals</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('collection', 'onSale')"><a href="#" class="check-link" (click)="filterByCuratedCollection('onSale', $event)">Products On Sale</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('collection', 'featured')"><a href="#" class="check-link" (click)="filterByCuratedCollection('featured', $event)">Featured Products</a></li>
+                                    <li class="check-list-item" [class.active]="isFilterActive('collection', 'dealsOfTheDay')"><a href="#" class="check-link" (click)="filterByCuratedCollection('dealsOfTheDay', $event)">Deals Of The Day</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="widget biolife-filter">
+                            <h4 class="wgt-title">Product Tags</h4>
+                            <div class="wgt-content">
+                                <ul class="tag-cloud">
+                                    <li class="tag-item" *ngFor="let tag of productTags" [class.active]="isFilterActive('tag', tag)">
+                                        <a href="#" class="tag-link" (click)="filterByTag(tag, $event)">{{tag}}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </aside>
+
+                <!-- Main content -->
+                <div id="main-content" class="main-content col-lg-9 col-md-8 col-sm-12 col-xs-12">
+
+                    <div class="product-category list-style">
+
+                        <div id="top-functions-area" class="top-functions-area" >
+                            <div class="flt-item to-left group-on-mobile">
+                                <span class="flt-title">Refine</span>
+                                <a href="#" class="icon-for-mobile">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </a>
+                                <div class="wrap-selectors">
+                                    <form action="#" name="frm-refine" method="get" (submit)="onRefineSubmit($event)">
+                                        <span class="title-for-mobile">Refine Products By</span>
+                                        <div data-title="Price:" class="selector-item">
+                                            <select name="price" class="selector angular-select" [(ngModel)]="refinePriceRange" (ngModelChange)="applyRefinePriceFilter()">
+                                                <option value="all">Price</option>
+                                                <option value="0-500">₹0-500</option>
+                                                <option value="500-1000">₹500-1000</option>
+                                                <option value="1000-2000">₹1000-2000</option>
+                                            </select>
+                                        </div>
+                                        <p class="btn-for-mobile"><button type="submit" class="btn-submit">Go</button></p>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="flt-item to-right">
+                                <span class="flt-title">Sort</span>
+                                <div class="wrap-selectors">
+                                    <div class="selector-item orderby-selector">
+                                        <select name="orderby" class="orderby angular-select" aria-label="Shop order" [(ngModel)]="currentSort" (ngModelChange)="onSortChange()">
+                                            <option value="menu_order">Default sorting</option>
+                                            <option value="price">price: low to high</option>
+                                            <option value="price-desc">price: high to low</option>
+                                            <option value="popularity">Best Sellers</option>
+                                            <option value="date">New Arrivals</option>
+                                            <option value="onSale">Products On Sale</option>
+                                            <option value="featured">Featured Products</option>
+                                            <option value="deals">Deals Of The Day</option>
+                                            <option value="rating">Top Rated</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <ul class="products-list">
+
+                                <li class="product-item col-lg-12 col-md-12 col-sm-12 col-xs-12" *ngFor="let product of displayedProducts">
+                                    <div class="contain-product pr-detail-layout">
+                                        <div class="product-thumb">
+                                            <a href="javascript:void(0)" class="link-to-product" (click)="viewProductDetails(product)">
+                                                <img [src]="product.thumbnail" [alt]="product.title" width="270" height="270" class="product-thumnail">
+                                            </a>
+                                        </div>
+                                        <div class="info">
+                                            <b class="categories">{{product.category}}</b>
+                                            <h4 class="product-title"><a href="javascript:void(0)" class="pr-name" (click)="viewProductDetails(product)">{{product.title}}</a></h4>
+                                            <p class="excerpt">{{product.description}}</p>
+                                            <div class="price">
+                                                <ins><span class="price-amount"><span class="currencySymbol">₹</span>{{product.price | number:'1.2-2'}}</span></ins>
+                                                <del *ngIf="product.discountPercentage > 0"><span class="price-amount"><span class="currencySymbol">₹</span>{{(product.price / (1 - product.discountPercentage / 100)) | number:'1.2-2'}}</span></del>
+                                            </div>
+                                            <div class="buttons">
+                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                                <a href="javascript:void(0)" class="btn add-to-cart-btn" (click)="addToCart(product, $event)">add to cart</a>
+                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="advance-info">
+                                            <ul class="list">
+                                                <li>{{product.warrantyInformation}}</li>
+                                                <li>{{product.shippingInformation}}</li>
+                                                <li>{{product.returnPolicy}}</li>
+                                            </ul>
+                                            <div class="shipping-info">
+                                                <p class="shipping-day">{{product.shippingInformation}}</p>
+                                                <p class="for-today">{{product.availabilityStatus}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="biolife-panigations-block" *ngIf="totalPages > 1">
+                            <ul class="panigation-contain">
+                                <li *ngIf="currentPage > 1">
+                                    <a href="#" class="link-page" (click)="previousPage($event)">
+                                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                                <li *ngFor="let page of pages">
+                                    <span class="current-page" *ngIf="page === currentPage">{{page}}</span>
+                                    <a href="#" class="link-page" *ngIf="page !== currentPage && page !== -1" (click)="goToPage(page, $event)">{{page}}</a>
+                                    <span class="sep" *ngIf="page === -1">...</span>
+                                </li>
+                                <li *ngIf="currentPage < totalPages">
+                                    <a href="#" class="link-page next" (click)="nextPage($event)">
+                                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </div>
+              
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-block-global">
+        <div class="biolife-mobile-panels">
+            <span class="biolife-current-panel-title">Global</span>
+            <a class="biolife-close-btn" data-object="global-panel-opened" href="#">&times;</a>
+        </div>
+        <div class="block-global-contain">
+            <div class="glb-item my-account">
+                <b class="title">My Account</b>
+                <ul class="list">
+                    <li class="list-item"><a href="#">Login/register</a></li>
+                    <li class="list-item"><a href="#">Wishlist <span class="index">(8)</span></a></li>
+                    <li class="list-item"><a href="#">Checkout</a></li>
+                </ul>
+            </div>
+            <div class="glb-item currency">
+                <b class="title">Currency</b>
+                <ul class="list">
+                    <li class="list-item"><a href="#">€ EUR (Euro)</a></li>
+                    <li class="list-item"><a href="#">₹ USD (Dollar)</a></li>
+                    <li class="list-item"><a href="#">£ GBP (Pound)</a></li>
+                    <li class="list-item"><a href="#">¥ JPY (Yen)</a></li>
+                </ul>
+            </div>
+            <div class="glb-item languages">
+                <b class="title">Language</b>
+                <ul class="list inline">
+                    <li class="list-item"><a href="#"><img src="assets/images/languages/us.jpg" alt="flag" width="24" height="18"></a></li>
+                    <li class="list-item"><a href="#"><img src="assets/images/languages/fr.jpg" alt="flag" width="24" height="18"></a></li>
+                    <li class="list-item"><a href="#"><img src="assets/images/languages/ger.jpg" alt="flag" width="24" height="18"></a></li>
+                    <li class="list-item"><a href="#"><img src="assets/images/languages/jap.jpg" alt="flag" width="24" height="18"></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Top Button -->
+    <a class="btn-scroll-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></a>

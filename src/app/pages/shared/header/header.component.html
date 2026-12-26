@@ -1,0 +1,220 @@
+<!-- <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top custom-navbar shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Happy Castle 21k Kids</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page"  class="nav-link active" aria-current="page">Home</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/product" routerLinkActive="active" ariaCurrentWhenActive="page" class="nav-link" >Products</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/contact-us" routerLinkActive="active" ariaCurrentWhenActive="page" class="nav-link">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/about-us" routerLinkActive="active" ariaCurrentWhenActive="page"  class="nav-link">About Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+</nav> -->
+
+<div class="biolife-body "> 
+ <header id="header" class="header-area style-01 layout-03 ">
+        <div class="header-top bg-main hidden-xs ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 top-bar left horizontal-menu">
+                            <a href="#"><i class="fa fa-envelope" aria-hidden="true"></i>sales_21kkids&#64;gmail.com</a>
+                    </div>
+                    <div class="col-md-6 horizontal-menu">
+                            <a href="#"><marquee  width="100%" direction="left" >Cash On Delivery Available | Free delivery on orders above ₹899 | Ready to Gift - Available</marquee></a>
+                    </div>
+                    <!-- <div class="col-md-1 top-bar right ">
+                            <ul class="social-list">
+                                <li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                            </ul>
+                    </div> -->
+                    <div class="col-md-2 top-bar right horizontal-menu">
+                            <a routerLink="/login" class="login-link"><i class="fa fa-sign-in" aria-hidden="true"></i>  Login/Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-middle.biolife-sticky-object">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+                        <a routerLink="/home" class="biolife-logo"><img src="assets/images/Logo_MainHeader.png" alt="21kkids logo" width="135" height="34"></a>
+                    </div>
+                    <div class="col-lg-10 col-md-10 col-sm-6 col-xs-6"  style="text-align: center; padding-top: 15px;">
+                            <div class="row">
+                                <div class="col-lg-8 col-md-8 hidden-sm hidden-xs">
+                                       <!-- First Row: Search Bar and All Departments -->
+                                    <div class="header-search-bar layout-01">
+                                        <form action="#" class="form-search" name="desktop-seacrh" method="get">
+                                            <input type="text" name="s" class="input-text" value="" placeholder="Search here...">
+                                            <button type="submit" class="btn-submit"><i class="fa fa-search" aria-hidden="true"></i></button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                          <!-- Second Row: Main Menu and My Cart -->
+                            <div class="row">
+                                <div class="col-lg-8 col-md-7 hidden-sm hidden-xs">
+                                    <div class="primary-menu">
+                                        <ul class="menu biolife-menu clone-main-menu clone-primary-menu" id="primary-menu" data-menuname="main menu">
+                                            <li class="menu-item"><a routerLink="/home">Home</a></li>
+                                           
+                                           <li class="menu-item menu-item menu-item-has-children has-megamenu">
+                                               <a href="#" class="menu-name" data-title="Shop">Shop by category</a>
+                                                <div class="wrap-megamenu lg-width-1170 md-width-870">
+                                                    <div class="mega-content">
+                                                        <div class="col-lg-3 col-md-3 md-margin-bottom-0 xs-margin-bottom-26px">
+                                                            <div class="wrap-custom-menu vertical-menu" style="cursor: pointer;" (click)="navigateToCategory('Educational Books')">
+                                                                <div class="top-banner-menu">
+                                                                    <a href="javascript:void(0)"><img src="assets/images/megamenu/EducationalBooks.gif" width="70" height="50" alt="Educational Books"></a>
+                                                                </div>
+                                                                <h4 class="menu-title">Educational Books</h4>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 md-margin-bottom-0 xs-margin-bottom-46px">
+                                                            <div class="wrap-custom-menu vertical-menu" style="cursor: pointer;" (click)="navigateToCategory('Flash Cards')">
+                                                                <div class="top-banner-menu">
+                                                                    <a href="javascript:void(0)"><img src="assets/images/megamenu/FlashCards.gif" width="70" height="50" alt="Flash Cards"></a>
+                                                                </div>
+                                                                <h4 class="menu-title">Flash Cards</h4>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 md-margin-bottom-0 xs-margin-bottom-46px">
+                                                            <div class="wrap-custom-menu vertical-menu" style="cursor: pointer;" (click)="navigateToCategory('Learning Toys')">
+                                                                <div class="top-banner-menu">
+                                                                    <a href="javascript:void(0)"><img src="assets/images/megamenu/LearningsToys.gif" width="70" height="50" alt="Learning Toys"></a>
+                                                                </div>
+                                                                <h4 class="menu-title">Learning Toys</h4>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-3 md-margin-bottom-0 xs-margin-bottom-16px">
+                                                            <div class="wrap-custom-menu vertical-menu" style="cursor: pointer;" (click)="navigateToCategory('Emotional Learning')">
+                                                                <div class="top-banner-menu">
+                                                                    <a href="javascript:void(0)"><img src="assets/images/megamenu/EmotionalLearning.gif" width="70" height="50" alt="Emotional Learning"></a>
+                                                                </div>
+                                                                <h4 class="menu-title">Emotional Learning</h4>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div> 
+                                            </li>
+                                            <li class="menu-item"><a routerLink="/product" class="menu-name">Products</a></li>
+                                            <li class="menu-item"><a routerLink="/contact-us">Contact Us</a></li>
+                                             <li class="menu-item"><a routerLink="/about-us">About Us</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-5 col-sm-6 col-xs-6">
+                                    <div class="biolife-cart-info">
+                                        <div class="mobile-search">
+                                            <a href="javascript:void(0)" class="open-searchbox"><i class="fa fa-search" aria-hidden="true"></i></a>
+                                            <div class="mobile-search-content">
+                                                <form action="#" class="form-search" name="mobile-seacrh" method="get">
+                                                    <a href="#" class="btn-close"><span class="fa fa-times" aria-hidden="true"></span></a>
+                                                    <input type="text" name="s" class="input-text" value="" placeholder="Search here...">
+                                                    <button type="submit" class="btn-submit">go</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                        <!-- <div class="wishlist-block hidden-sm hidden-xs">
+                                            <a href="#" class="link-to">
+                                                <span class="icon-qty-combine">
+                                                    <i class="fa fa-heart" aria-hidden="true"></i>
+                                                    <span class="qty">4</span>
+                                                </span>
+                                            </a>
+                                        </div> -->
+                                        <div class="minicart-block">
+                                            <div class="minicart-contain">
+                                                <a href="javascript:void(0)" class="link-to">
+                                                        <span class="icon-qty-combine">
+                                                            <i class="fa fa-shopping-cart" aria-hidden="true">
+                                                                <img src="assets/images/ViewCart.gif" width="60" height="60" alt="">
+                                                            </i>
+                                                            <span class="qty">{{ cartCount }}</span>
+                                                        </span>
+                                                    <span class="title">My Cart -</span>
+                                                    <span class="sub-total">₹{{ cartTotal | number:'1.2-2' }}</span>
+                                                </a>
+                                                <div class="cart-content">
+                                                    <div class="cart-inner">
+                                                        <ul class="products">
+                                                            <li *ngFor="let item of cartItems$ | async">
+                                                                <div class="minicart-item">
+                                                                    <div class="thumb">
+                                                                        <a href="#"><img [src]="item.product.thumbnail" width="90" height="90" [alt]="item.product.title"></a>
+                                                                    </div>
+                                                                    <div class="left-info">
+                                                                        <div class="product-title"><a href="#" class="product-name">{{ item.product.title }}</a></div>
+                                                                        <div class="price">
+                                                                            <ins><span class="price-amount"><span class="currencySymbol">₹</span>{{ item.product.price | number:'1.2-2' }}</span></ins>
+                                                                            <del *ngIf="item.product.discountPercentage > 0">
+                                                                                <span class="price-amount">
+                                                                                    <span class="currencySymbol">₹</span>{{ (item.product.price / (1 - item.product.discountPercentage / 100)) | number:'1.2-2' }}
+                                                                                </span>
+                                                                            </del>
+                                                                        </div>
+                                                                        <div class="qty">
+                                                                            <label [for]="'cart-' + item.product.id + '-qty'">Qty:</label>
+                                                                            <input type="number" 
+                                                                                   class="input-qty" 
+                                                                                   [name]="'cart[' + item.product.id + '][qty]'" 
+                                                                                   [id]="'cart-' + item.product.id + '-qty'" 
+                                                                                   [value]="item.quantity"
+                                                                                   (change)="updateCartQuantity(item.product.id, $event)"
+                                                                                   min="0">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="action">
+                                                                        <a href="javascript:void(0)" class="remove" (click)="removeFromCart(item.product.id)">
+                                                                            <i class="fa fa-trash-o" aria-hidden="true"></i>
+                                                                        </a>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li *ngIf="cartCount === 0">
+                                                                <div class="minicart-item" style="text-align: center; padding: 20px;">
+                                                                    <p>Your cart is empty</p>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                        <p class="btn-control">
+                                                            <a routerLink="/shoppingcart" class="btn view-cart">view cart</a>
+                                                            <a routerLink="/checkout" class="btn" [class.disabled]="cartCount === 0">checkout</a>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mobile-menu-toggle">
+                                            <a class="btn-toggle" data-object="open-mobile-menu" href="javascript:void(0)">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                     </div>
+                        
+                       
+                    </div>
+                </div>
+        </div>
+    </header>
+</div>
+ 

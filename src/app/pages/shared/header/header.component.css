@@ -1,0 +1,206 @@
+/* Custom CSS for a Clean, Attractive Look */
+.custom-navbar {
+    border-bottom: 2px #cccdcf; /* Small primary color accent line */
+    transition: background-color 0.3s ease; /* Smooth hover effects */
+}
+
+/* Sticky Header Styles */
+.header-area {
+    position: relative;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.header-top {
+    position: relative;
+    z-index: 999;
+    width: 100%;
+}
+
+.header-middle {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    width: 100%;
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Header Top Section Styles */
+.header-top.bg-main {
+    background-color: #165820;
+    color: #ffffff;
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+.header-top.bg-main a {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+.header-top.bg-main a:hover {
+    color: #f0f0f0 !important;
+}
+
+.header-top.bg-main .horizontal-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.header-top.bg-main .horizontal-menu li {
+    display: inline-block;
+    color: #ffffff;
+}
+
+.header-top.bg-main .social-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.header-top.bg-main .social-list li {
+    display: inline-block;
+    margin: 0 5px;
+}
+
+.header-top.bg-main .social-list a,
+.header-top.bg-main .login-link {
+    color: #ffffff !important;
+}
+
+/* Enhancing the Brand/Logo */
+.navbar-brand {
+    color: #343a40 !important; /* Darker, professional text */
+    font-size: 1.5rem;
+}
+
+/* Link Styling */
+.nav-link {
+    font-weight: 500; /* Slightly bolder text */
+    color: #6c757d !important; /* Soft gray for links */
+    margin-right: 15px; /* Spacing out the links */
+}
+
+.nav-link:hover {
+    color: #007bff !important; /* Highlight on hover */
+}
+
+/* Icon Styling (Search, Account, Cart) */
+.custom-icons .nav-link {
+    font-size: 1.2rem;
+    padding: 0.5rem 0.75rem; /* Make icons easy to click */
+}
+
+/* Badge for Cart Count */
+.badge-primary {
+    background-color: #007bff;
+}
+
+/* Mega Menu Alignment Fix - Prevent overflow */
+.primary-menu>ul>li.has-megamenu .wrap-megamenu {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 40px) !important;
+}
+
+.primary-menu>ul>li.has-megamenu:hover .wrap-megamenu {
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Ensure megamenu stays within screen bounds */
+@media (min-width: 1200px) {
+    .primary-menu>ul>li.has-megamenu .wrap-megamenu.lg-width-1170 {
+        width: 950px !important;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .primary-menu>ul>li.has-megamenu .wrap-megamenu {
+        width: 750px !important;
+    }
+}
+
+/* Increase spacing between menu items */
+.primary-menu>ul>li+li {
+    margin-left: 45px !important;
+}
+
+/* Increase search textbox width to match menu width */
+.header-search-bar.layout-01 .input-text,
+.header-area .header-search-bar.layout-01 .input-text,
+.header-area.layout-03 .header-search-bar.layout-01 .input-text {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 600px !important;
+}
+
+/* Adjust search bar container */
+.header-search-bar.layout-01,
+.header-area .header-search-bar.layout-01,
+.header-area.layout-03 .header-search-bar.layout-01 {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Ensure search bar row takes full width */
+.header-area .header-middle .row > .col-lg-8:has(.header-search-bar) {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* Minicart disabled checkout button state */
+.minicart-block .btn-control .btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+/* Marquee effect for navbar */
+.marquee-text {
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 300px;
+}
+
+.marquee-text-track {
+  display: inline-flex;
+  gap: 3rem;
+  animation: marquee-move-text 15s linear infinite;
+  will-change: transform;
+}
+
+.marquee-text-track span {
+  display: inline-block;
+  padding-right: 3rem;
+  color: inherit;
+}
+
+@keyframes marquee-move-text {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* This wrapper div is only there so we know for sure we have enough text to fill your screen.
+   If you want to have this marquee loop on devices with a very large width, you simply need to add more text.*/
+.wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.fadeout-horizontal {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5rem,
+    black calc(100% - 5rem),
+    transparent
+  );
+}

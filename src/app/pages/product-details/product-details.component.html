@@ -1,0 +1,348 @@
+
+    <!--Navigation section-->
+    <div class="container">
+        <nav class="biolife-nav">
+            <ul>
+                <li class="nav-item"><a routerLink="/home" class="permal-link">Home</a></li>
+                <li class="nav-item"><a routerLink="/product" class="permal-link">Product</a></li>
+				<li class="nav-item"><span class="current-page">Product Details</span></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- <div class="page-contain single-pro           duct"> -->
+        <div class="container-fluid">
+
+            <!-- Main content -->
+            <div id="main-content" class="main-content">
+                
+                <!-- summary info -->
+                <div class="sumary-product single-layout" *ngIf="selectedProduct">
+                    <div class="media">
+                        <ul class="biolife-carousel slider-for" data-slick='{"arrows":false,"dots":false,"slidesMargin":30,"slidesToShow":1,"slidesToScroll":1,"fade":true,"asNavFor":".slider-nav"}'>
+                            <li *ngFor="let media of selectedProduct.images">
+                                <video *ngIf="isVideo(media); else productImage" class="product-media-video" [src]="media" controls preload="metadata" playsinline [attr.aria-label]="selectedProduct.title + ' video'"></video>
+                                <ng-template #productImage>
+                                    <img [src]="media" [alt]="selectedProduct.title" width="500" height="500">
+                                </ng-template>
+                            </li>
+                        </ul>
+                        <ul class="biolife-carousel slider-nav" data-slick='{"arrows":false,"dots":false,"centerMode":false,"focusOnSelect":true,"slidesMargin":10,"slidesToShow":4,"slidesToScroll":1,"asNavFor":".slider-for"}'>
+                            <li *ngFor="let media of selectedProduct.images">
+                                <video *ngIf="isVideo(media); else productThumbnail" class="product-media-thumbnail" [src]="media" muted preload="metadata" playsinline aria-label="Video thumbnail"></video>
+                                <ng-template #productThumbnail>
+                                    <img [src]="media" [alt]="selectedProduct.title" width="88" height="88">
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="product-attribute">
+                        <h3 class="title">{{selectedProduct.title}}</h3>
+                        <div class="rating">
+                            <p class="star-rating"><span [style.width.%]="selectedProduct.rating * 20"></span></p>
+                            <span class="review-count">({{reviewTotal}} Reviews)</span>
+                            <span class="qa-text">Q&A</span>
+                            <b class="category">By: {{selectedProduct.brand}}</b>
+                        </div>
+                        <span class="sku">Sku: {{selectedProduct.sku}}</span>
+                        <p class="excerpt">{{selectedProduct.description}}</p>
+                        <div class="price">
+                            <ins><span class="price-amount"><span class="currencySymbol">₹</span>{{selectedProduct.price | number:'1.2-2'}}</span></ins>
+                            <del *ngIf="selectedProduct.discountPercentage > 0"><span class="price-amount"><span class="currencySymbol">₹</span>{{(selectedProduct.price / (1 - selectedProduct.discountPercentage / 100)) | number:'1.2-2'}}</span></del>
+                        </div>
+                        <div class="product-atts" *ngIf="selectedProduct.tags && selectedProduct.tags.length > 0">
+                            <div class="atts-item">
+                                <span class="title">Tags:</span>
+                                <ul class="color-list">
+                                    <li class="color-item" *ngFor="let tag of selectedProduct.tags"><span class="c-link">{{tag}}</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shipping-info">
+                            <p class="shipping-day">{{selectedProduct.shippingInformation}}</p>
+                            <p class="for-today">{{selectedProduct.availabilityStatus}}</p>
+                        </div>
+                    </div>
+                    <div class="action-form">
+                        <div class="quantity-box">
+                            <span class="title">Quantity:</span>
+                            <div class="qty-input">
+                                <input type="number" name="qty12554" [(ngModel)]="quantity" (change)="onQuantityChange($event)" [min]="minQuantity" [max]="maxQuantity" step="1">
+                                <a href="javascript:void(0)" class="qty-btn btn-up" (click)="incrementQuantity()"><i class="fa fa-caret-up" aria-hidden="true"></i></a>
+                                <a href="javascript:void(0)" class="qty-btn btn-down" (click)="decrementQuantity()"><i class="fa fa-caret-down" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <div class="total-price-contain">
+                            <span class="title">Total Price:</span>
+                            <p class="price"><span class="currencySymbol">₹</span>{{getTotalPrice() | number:'1.2-2'}}</p>
+                        </div>
+                        <div class="buttons">
+                            <a href="javascript:void(0)" class="btn add-to-cart-btn" (click)="addToCart()">add to cart</a>
+                            <p class="pull-row">
+                                <a href="#" class="btn wishlist-btn">wishlist</a>
+                                <a href="#" class="btn compare-btn">compare</a>
+                            </p>
+                        </div>
+                        <div class="location-shipping-to">
+                            <span class="title">Ship to:</span>
+                            <select name="shipping_to" class="country">
+                                <option value="-1">Select Country</option>
+                                <option value="america">America</option>
+                                <option value="france">France</option>
+                                <option value="germany">Germany</option>
+                                <option value="japan">Japan</option>
+                            </select>
+                        </div>
+                        <div class="social-media">
+                            <ul class="social-list">
+                                <li><a href="#" class="social-link"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                <li><a href="#" class="social-link"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                <li><a href="#" class="social-link"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
+                                <li><a href="#" class="social-link"><i class="fa fa-share-alt" aria-hidden="true"></i></a></li>
+                                <li><a href="#" class="social-link"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="acepted-payment-methods">
+                            <ul class="payment-methods">
+                                <li><img src="assets/images/card1.jpg" alt="" width="51" height="36"></li>
+                                <li><img src="assets/images/card2.jpg" alt="" width="51" height="36"></li>
+                                <li><img src="assets/images/card3.jpg" alt="" width="51" height="36"></li>
+                                <li><img src="assets/images/card4.jpg" alt="" width="51" height="36"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion info - Bootstrap 5 -->
+                <div class="product-accordion single-layout mt-4" *ngIf="selectedProduct"  >
+                    <div class="accordion" id="productDetailsAccordion">
+                        
+                        <!-- Accordion Item 1: Product Descriptions -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                 <h3>Product Descriptions</h3> 
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#productDetailsAccordion">
+                                <div class="accordion-body">
+                                    <div class="product-tabs">
+                                        <div class="tab-content">
+                                            <p class="desc" style="white-space: pre-wrap;">{{selectedProduct.detailedDescription}}</p>
+                                            <div class="desc-expand">
+                                                <span class="title">{{selectedProduct.title}}</span>
+                                                <ul class="list">
+                                                    <li>Brand: {{selectedProduct.brand}}</li>
+                                                    <li>Category: {{selectedProduct.category}}</li>
+                                                    <li>{{selectedProduct.warrantyInformation}}</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 2: Additional Information -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                                   <h3>  Additional Information</h3>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#productDetailsAccordion">
+                                <div class="accordion-body">
+                                    <div class="product-tabs">
+                                        <div class="addtional-info-tab">
+                                        <table>
+                                            <tbody>
+                                            <tr class="title">
+                                                <th>Brand</th>
+                                                <td><p>{{selectedProduct.brand}}</p></td>
+                                            </tr>
+                                            <tr class="title">
+                                                <th>Category</th>
+                                                <td><p>{{selectedProduct.category}}</p></td>
+                                            </tr>
+                                            <tr class="title">
+                                                <th>Weight</th>
+                                                <td><p>{{selectedProduct.weight}} kg</p></td>
+                                            </tr>
+                                            <tr class="title">
+                                                <th>Dimensions</th>
+                                                <td><p>{{selectedProduct.dimensions.width}} x {{selectedProduct.dimensions.height}} x {{selectedProduct.dimensions.depth}} cm</p></td>
+                                            </tr>
+                                            <tr class="title">
+                                                <th>Warranty</th>
+                                                <td><p>{{selectedProduct.warrantyInformation}}</p></td>
+                                            </tr>
+                                            <tr class="title">
+                                                <th>Return Policy</th>
+                                                <td><p>{{selectedProduct.returnPolicy}}</p></td>
+                                            </tr>
+                                            <tr class="title">
+                                                <th>Minimum Order Quantity</th>
+                                                <td><p>{{selectedProduct.minimumOrderQuantity}}</p></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 3: Shipping & Delivery -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                   <h3>Shipping & Delivery</h3> 
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse show" aria-labelledby="headingThree" data-bs-parent="#productDetailsAccordion">
+                                <div class="accordion-body">
+                                    <div class="accodition-tab biolife-accodition">
+                                        <ul>
+                                            <li>
+                                                <span class="title btn-expand">How long will it take to receive my order?</span>
+                                                <div class="content">
+                                                    <p>Orders placed before 3pm eastern time will normally be processed and shipped by the following business day. For orders received after 3pm, they will generally be processed and shipped on the second business day. For example if you place your order after 3pm on Monday the order will ship on Wednesday. Business days do not include Saturday and Sunday and all Holidays. Please allow additional processing time if you order is placed on a weekend or holiday. Once an order is processed, speed of delivery will be determined as follows based on the shipping mode selected:</p>
+                                                    <div class="desc-expand">
+                                                        <span class="title">Shipping mode</span>
+                                                        <ul class="list">
+                                                            <li>Standard (in transit 3-5 business days)</li>
+                                                            <li>Priority (in transit 2-3 business days)</li>
+                                                            <li>Express (in transit 1-2 business days)</li>
+                                                            <li>Gift Card Orders are shipped via USPS First Class Mail. First Class mail will be delivered within 8 business days</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="title btn-expand">How is the shipping cost calculated?</span>
+                                                <div class="content">
+                                                    <p>You will pay a shipping rate based on the weight and size of the order. Large or heavy items may include an oversized handling fee. Total shipping fees are shown in your shopping cart. Please refer to the following shipping table:</p>
+                                                    <p>Note: Shipping weight calculated in cart may differ from weights listed on product pages due to size and actual weight of the item.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="title btn-expand">Why Didn't My Order Qualify for FREE shipping?</span>
+                                                <div class="content">
+                                                    <p>We do not deliver to P.O. boxes or military (APO, FPO, PSC) boxes. We deliver to all 50 states plus Puerto Rico. Certain items may be excluded for delivery to Puerto Rico. This will be indicated on the product page.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="title btn-expand">Shipping Restrictions?</span>
+                                                <div class="content">
+                                                    <p>We do not deliver to P.O. boxes or military (APO, FPO, PSC) boxes. We deliver to all 50 states plus Puerto Rico. Certain items may be excluded for delivery to Puerto Rico. This will be indicated on the product page.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="title btn-expand">Undeliverable Packages?</span>
+                                                <div class="content">
+                                                    <p>Occasionally packages are returned to us as undeliverable by the carrier. When the carrier returns an undeliverable package to us, we will cancel the order and refund the purchase price less the shipping charges. Here are a few reasons packages may be returned to us as undeliverable:</p>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 4: Customer Reviews -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
+                                  <h3> Customer Reviews <sup>({{reviewTotal}})</sup></h3> 
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse show" aria-labelledby="headingFour" data-bs-parent="#productDetailsAccordion">
+                                <div class="accordion-body">
+                                    <div class="review-tab">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
+                                        <div class="rating-info">
+                                            <p class="index"><strong class="rating">{{overallRating | number:'1.1-1'}}</strong>out of 5</p>
+                                            <div class="rating"><p class="star-rating"><span [style.width.%]="overallRating * 20"></span></p></div>
+                                            <p class="see-all">{{reviewTotal}} reviews</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-7 col-md-7 col-sm-6 col-xs-12">
+                                        <div class="review-form-wrapper">
+                                            <span class="title">Submit your review</span>
+                                            <form #reviewFormElement="ngForm" name="frm-review" (ngSubmit)="submitReview()">
+                                                <div class="comment-form-rating">
+                                                    <label>1. Your rating of this products:</label>
+                                                    <p class="stars">
+                                                        <span>
+                                                            <button *ngFor="let rating of [1, 2, 3, 4, 5]" type="button" class="btn-rating" (click)="selectRating(rating)" [attr.aria-label]="'Rate ' + rating + ' out of 5'">
+                                                                <i class="fa" [ngClass]="rating <= reviewForm.rating ? 'fa-star' : 'fa-star-o'" aria-hidden="true"></i>
+                                                            </button>
+                                                        </span>
+                                                    </p>
+                                                </div>
+                                                <p class="form-row wide-half">
+                                                    <input type="text" name="reviewerName" [(ngModel)]="reviewForm.reviewerName" placeholder="Your name" required maxlength="255">
+                                                </p>
+                                                <p class="form-row wide-half">
+                                                    <input type="email" name="reviewerEmail" [(ngModel)]="reviewForm.reviewerEmail" placeholder="Email address" required email maxlength="255">
+                                                </p>
+                                                <p class="form-row">
+                                                    <textarea name="comment" id="txt-comment" [(ngModel)]="reviewForm.comment" cols="30" rows="10" placeholder="Write your review here..." required></textarea>
+                                                </p>
+                                                <p class="form-row">
+                                                    <button type="submit" name="submit" [disabled]="reviewFormElement.invalid || reviewForm.rating < 1 || reviewSubmitting">{{reviewSubmitting ? 'submitting...' : 'submit review'}}</button>
+                                                </p>
+                                                <p class="review-success" *ngIf="reviewMessage">{{reviewMessage}}</p>
+                                                <p class="review-error" *ngIf="reviewError">{{reviewError}}</p>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="comments">
+                                    <p *ngIf="reviewLoading">Loading reviews...</p>
+                                    <p *ngIf="!reviewLoading && reviewTotal === 0">No reviews yet. Be the first to review this product.</p>
+                                    <ol class="commentlist">
+                                        <li class="review" *ngFor="let review of selectedProduct.reviews">
+                                            <div class="comment-container">
+                                                <div class="row">
+                                                    <div class="comment-content col-lg-12 col-md-12 col-sm-11 col-xs-12">
+                                                        <p class="comment-in"><span class="post-name">Product review</span><span class="post-date">{{review.date | date:'dd/MM/yyyy'}}</span></p>
+                                                        <div class="rating"><p class="star-rating"><span [style.width.%]="review.rating * 20"></span></p></div>
+                                                        <p class="author">by: <b>{{review.reviewerName}}</b></p>
+                                                        <p class="comment-text">{{review.comment}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ol>
+                                    <div class="biolife-panigations-block version-2" *ngIf="reviewTotal > 0">
+                                        <ul class="panigation-contain">
+                                            <li *ngFor="let page of reviewPages">
+                                                <span *ngIf="page === reviewPage" class="current-page">{{page}}</span>
+                                                <a *ngIf="page !== reviewPage" href="javascript:void(0)" class="link-page" (click)="goToReviewPage(page)">{{page}}</a>
+                                            </li>
+                                            <li *ngIf="!showAllReviews && reviewPage < reviewTotalPages"><a href="javascript:void(0)" class="link-page next" (click)="goToReviewPage(reviewPage + 1)"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+                                        </ul>
+                                        <div class="result-count">
+                                            <p class="txt-count"><b>{{reviewRangeStart}}-{{reviewRangeEnd}}</b> of <b>{{reviewTotal}}</b> reviews</p>
+                                            <a *ngIf="!showAllReviews && reviewTotal > reviewPageSize" href="javascript:void(0)" class="link-to" (click)="seeAllReviews()">See all<i class="fa fa-caret-right" aria-hidden="true"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    <!-- </div> -->
+
+    <!-- <a class="btn-scroll-top"><i class="biolife-icon icon-left-arrow"></i></a> -->
+

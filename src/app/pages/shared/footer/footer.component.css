@@ -1,0 +1,86 @@
+.footer-section {
+  --footer-bg: #165820; /* Light green */
+  --footer-dark: #165820; /* Dark green */
+  --text-color: #f2f3f5;
+  
+  background-color: var(--footer-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  font-size: 16px;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.footer-section p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.footer-section ul li a {
+  font-size: 16px;
+}
+
+.footer-bottom p {
+  font-size: 16px;
+}
+
+.footer-section{
+  color: #f2f3f5;
+  font-size: 1.1rem;
+}
+
+.footer-section a {
+  text-decoration: none;
+  color: var(--text-color);
+  line-height: 2.2;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: var(--footer-dark);
+}
+
+/* Contact Card Styling */
+.contact-card {
+  background: white;
+  border-radius: 15px;
+}
+
+.color-primary {
+  color: #1a4a8a !important;
+}
+
+/* Cloud/Wave Bottom Bar */
+.footer-bottom {
+  background-color: var(--footer-dark);
+  position: relative;
+}
+
+/* Creating the Cloud/Wave Border at the top of the dark bar */
+.footer-bottom::before {
+  content: "";
+  position: absolute;
+  top: -20px; /* Adjust based on wave height */
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background-color: var(--footer-dark);
+  /* This creates a simple scalloped/cloud edge */
+  mask-image: radial-gradient(circle at 10px -5px, transparent 12px, white 13px);
+  mask-size: 20px 40px;
+}
+
+.social-icons a {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 35px;
+}
+
+.social-icons img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
