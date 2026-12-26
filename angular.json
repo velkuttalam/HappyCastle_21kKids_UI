@@ -17,15 +17,15 @@
         }
       },
       "root": "",
-      "sourceRoot": "",
+      "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": "docs",
-            "index": "index.html",
-            "browser": "main.ts",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
             "polyfills": [
               "zone.js"
             ],
@@ -35,26 +35,25 @@
                 "glob": "**/*",
                 "input": "public"
               },
-              "favicon.ico",
-              "assets"
+              "src/assets"
             ],
             "styles": [
-              "styles.css",
-              "assets/css/reset.css",
-              "assets/css/bootstrap.css",
-              "assets/css/animate.css",
-              "assets/css/font-awesome.css",
-              "assets/css/themify-icons.css",
-              "assets/css/owl-carousel.css",
-              "assets/css/flex-slider.min.css",
-              "assets/css/jquery-ui.css",
-              "assets/css/nice-select.css",
-              "assets/css/magnific-popup.min.css",
-              "assets/css/slicknav.min.css",
-              "assets/css/responsive.css"
+              "src/styles.css",
+              "src/assets/css/reset.css",
+              "src/assets/css/bootstrap.css",
+              "src/assets/css/animate.css",
+              "src/assets/css/font-awesome.css",
+              "src/assets/css/themify-icons.css",
+              "src/assets/css/owl-carousel.css",
+              "src/assets/css/flex-slider.min.css",
+              "src/assets/css/jquery-ui.css",
+              "src/assets/css/nice-select.css",
+              "src/assets/css/magnific-popup.min.css",
+              "src/assets/css/slicknav.min.css",
+              "src/assets/css/responsive.css"
             ],
             "scripts": [],
-            "server": "main.server.ts",
+            "server": "src/main.server.ts",
             "prerender": false,
             "ssr": false,
             "preserveSymlinks": true
@@ -125,7 +124,7 @@
               }
             ],
             "styles": [
-              "styles.css"
+              "src/styles.css"
             ],
             "scripts": []
           }
